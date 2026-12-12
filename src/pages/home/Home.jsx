@@ -1,8 +1,22 @@
+
 import "./Home.css";
 import { useEffect, useState } from "react";
 import ProductContainer from "../../components/product-container/ProductContainer";
 import { Link } from "react-router";
 import { getProducts } from "../../services/product.service.js";
+
+// Importación de imágenes y video
+import videoBanner from "../../assets/videos/video-banner.mp4";
+
+import iconHidratacion from "../../assets/images/icons/icon-hidratación.svg";
+import iconSerum from "../../assets/images/icons/icon-serum.svg";
+import iconLimpieza from "../../assets/images/icons/icon-limpieza.svg";
+import iconProteccion from "../../assets/images/icons/icon-protección.svg";
+import iconMascarilla from "../../assets/images/icons/icon-mascarilla.svg";
+
+import iconRabbit from "../../assets/images/icons/icon-rabbit.png";
+import iconTest from "../../assets/images/icons/icon-test.png";
+import iconDelivery from "../../assets/images/icons/icon-delivery-truck.png";
 
 function Home() {
   const [producto, setProducto] = useState(null);
@@ -20,6 +34,7 @@ function Home() {
         setCargandoProducto(false);
       }
     }
+
     obtenerProductoDestacado();
   }, []);
 
@@ -28,7 +43,7 @@ function Home() {
       <section id="hero">
         <video
           className="hero-video"
-          src="/src/assets/videos/video-banner.mp4"
+          src={videoBanner}
           autoPlay
           muted
           loop
@@ -49,6 +64,7 @@ function Home() {
           </div>
         </div>
       </section>
+
       <section id="info">
         <div className="section-wrapper">
           {cargandoProducto ? (
@@ -75,7 +91,6 @@ function Home() {
         </div>
       </section>
 
-
       <section id="categorias" className="categories">
         <h2>Categorías</h2>
 
@@ -84,7 +99,7 @@ function Home() {
             <Link to="/products?category=hidratacion">
               <img
                 className="icon-image hydration"
-                src="/src/assets/images/icons/icon-hidratación.svg"
+                src={iconHidratacion}
                 alt="Hidratación"
               />
               <h3>Hidratación</h3>
@@ -95,7 +110,7 @@ function Home() {
             <Link to="/products?category=serums">
               <img
                 className="icon-image serum"
-                src="/src/assets/images/icons/icon-serum.svg"
+                src={iconSerum}
                 alt="Sérums"
               />
               <h3>Sérums</h3>
@@ -106,7 +121,7 @@ function Home() {
             <Link to="/products?category=limpieza">
               <img
                 className="icon-image cleaning"
-                src="/src/assets/images/icons/icon-limpieza.svg"
+                src={iconLimpieza}
                 alt="Limpieza"
               />
               <h3>Limpieza</h3>
@@ -117,7 +132,7 @@ function Home() {
             <Link to="/products?category=proteccion-solar">
               <img
                 className="icon-image sunscreen"
-                src="/src/assets/images/icons/icon-protección.svg"
+                src={iconProteccion}
                 alt="Protección solar"
               />
               <h3>Protección solar</h3>
@@ -128,7 +143,7 @@ function Home() {
             <Link to="/products?category=mascarillas">
               <img
                 className="icon-image mask"
-                src="/src/assets/images/icons/icon-mascarilla.svg"
+                src={iconMascarilla}
                 alt="Mascarillas"
               />
               <h3>Mascarillas</h3>
@@ -144,30 +159,23 @@ function Home() {
 
       <section className="beneficios">
         <div className="beneficio">
-          <img
-            src="/src/assets/images/icons/icon-rabbit.png"
-            alt="Cruelty Free"
-          />
+          <img src={iconRabbit} alt="Cruelty Free" />
           <div>
             <h3>Cruelty Free</h3>
             <p>No testeamos en animales.</p>
           </div>
         </div>
+
         <div className="beneficio">
-          <img
-            src="/src/assets/images/icons/icon-test.png"
-            alt="Clínicamente testado"
-          />
+          <img src={iconTest} alt="Clínicamente testado" />
           <div>
             <h3>Clínicamente testado</h3>
             <p>Productos evaluados por especialistas.</p>
           </div>
         </div>
+
         <div className="beneficio">
-          <img
-            src="/src/assets/images/icons/icon-delivery-truck.png"
-            alt="Envío gratis"
-          />
+          <img src={iconDelivery} alt="Envío gratis" />
           <div>
             <h3>Envío gratis</h3>
             <p>En compras superiores a $80.000.</p>

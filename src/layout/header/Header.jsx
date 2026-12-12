@@ -14,6 +14,9 @@ import "./Header.css";
 import useOrder from "../../context/useOrder";
 import useUser from "../../context/useUser";
 
+// Importación del ícono de envío
+import iconDelivery from "../../assets/images/icons/icon-delivery-truck.png";
+
 const NAV_LINKS = [
     { text: "Inicio", path: "/" },
     { text: "Productos", path: "/products" },
@@ -54,10 +57,7 @@ function Header() {
     return (
         <header className="site-header">
             <div className="top-bar">
-                <img
-                    src="/src/assets/images/icons/icon-delivery-truck.png"
-                    alt=""
-                />
+                <img src={iconDelivery} alt="" />
                 <span>Envíos gratis en tu compra mayor a $80.000</span>
             </div>
 
@@ -104,6 +104,7 @@ function Header() {
                                                 <strong>
                                                     {user.name || user.email || "Mi cuenta"}
                                                 </strong>
+
                                                 {user.email && user.name && (
                                                     <span>{user.email}</span>
                                                 )}
