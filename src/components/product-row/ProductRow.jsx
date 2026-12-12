@@ -1,3 +1,4 @@
+
 import { faEdit } from "@fortawesome/free-regular-svg-icons";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -9,7 +10,7 @@ export default function ProductRow({
     editingProductId
 }) {
     const estaEditando =
-        String(editingProductId) === String(prod.id);
+        String(editingProductId) === String(prod._id);
 
     return (
         <tr className={estaEditando ? "editing-product" : ""}>
@@ -29,6 +30,7 @@ export default function ProductRow({
                     {prod.description}
                 </p>
             </td>
+
             <td>
                 <div className="product-actions">
                     <button
@@ -36,16 +38,17 @@ export default function ProductRow({
                         type="button"
                         title="Editar producto"
                         aria-label={`Editar ${prod.name}`}
-                        onClick={() => handleEdit(prod.id)}
+                        onClick={() => handleEdit(prod._id)}
                     >
                         <FontAwesomeIcon icon={faEdit} />
                     </button>
+
                     <button
                         className="btn-action btn-delete"
                         type="button"
                         title="Eliminar producto"
                         aria-label={`Eliminar ${prod.name}`}
-                        onClick={() => handleDelete(prod.id)}
+                        onClick={() => handleDelete(prod._id)}
                     >
                         <FontAwesomeIcon icon={faTrash} />
                     </button>

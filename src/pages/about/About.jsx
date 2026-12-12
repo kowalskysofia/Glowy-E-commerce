@@ -1,15 +1,11 @@
 
-
 import { Link } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHeart, faLaptop } from "@fortawesome/free-solid-svg-icons";
-
+import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import "./About.css";
-
 import aboutHero from "../../assets/images/about/image-about.jpeg";
 import aboutIllustration from "../../assets/images/about/image-about-2.png";
 import aboutProducts from "../../assets/images/about/image-about-3.jfif";
-
 import wheatIcon from "../../assets/images/icons/icon-wheat.png";
 import rabbitIcon from "../../assets/images/icons/icon-rabbit.png";
 import hydrationIcon from "../../assets/images/icons/icon-hidratación.svg";
@@ -53,11 +49,7 @@ function About() {
 
             <section className="beneficios">
                 <div className="beneficio">
-                    <img
-                        src={wheatIcon}
-                        alt=""
-                        aria-hidden="true"
-                    />
+                    <img src={wheatIcon} alt="" aria-hidden="true" />
 
                     <div>
                         <h3>Ingredientes seleccionados</h3>
@@ -69,11 +61,7 @@ function About() {
                 </div>
 
                 <div className="beneficio">
-                    <img
-                        src={rabbitIcon}
-                        alt=""
-                        aria-hidden="true"
-                    />
+                    <img src={rabbitIcon} alt="" aria-hidden="true" />
 
                     <div>
                         <h3>Cruelty Free</h3>
@@ -85,11 +73,7 @@ function About() {
                 </div>
 
                 <div className="beneficio">
-                    <img
-                        src={hydrationIcon}
-                        alt=""
-                        aria-hidden="true"
-                    />
+                    <img src={hydrationIcon} alt="" aria-hidden="true" />
 
                     <div>
                         <h3>Calidad y confianza</h3>
@@ -147,33 +131,6 @@ function About() {
                         <Link to="/products" className="btn-gnl">
                             Conocé nuestros productos
                         </Link>
-                    </div>
-                </div>
-            </section>
-
-            <section className="developer-section">
-                <div className="section-wrapper">
-                    <div className="developer-icon">
-                        <FontAwesomeIcon
-                            icon={faLaptop}
-                            aria-hidden="true"
-                        />
-                    </div>
-
-                    <div className="developer-content">
-                        <span className="section-subtitle">
-                            DESARROLLADORA
-                        </span>
-
-                        <h2>Sofía Cabrera Kowalsky</h2>
-
-                        <p>
-                            Soy Community Manager freelance y estudiante de
-                            desarrollo web. Este proyecto fue desarrollado como
-                            parte de mi formación, combinando diseño, maquetación
-                            y programación para crear una experiencia web
-                            funcional y estética.
-                        </p>
                     </div>
                 </div>
             </section>

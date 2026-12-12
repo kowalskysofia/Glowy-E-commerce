@@ -2,7 +2,7 @@ import "./Home.css";
 import { useEffect, useState } from "react";
 import ProductContainer from "../../components/product-container/ProductContainer";
 import { Link } from "react-router";
-import { getproducts } from "../../services/product.service.js";
+import { getProducts } from "../../services/product.service.js";
 
 function Home() {
   const [producto, setProducto] = useState(null);
@@ -11,7 +11,7 @@ function Home() {
   useEffect(() => {
     async function obtenerProductoDestacado() {
       try {
-        const productos = await getproducts();
+        const productos = await getProducts();
 
         setProducto(productos.length > 0 ? productos[0] : null);
       } catch (error) {
@@ -60,7 +60,7 @@ function Home() {
 
                 <p>{producto.description}</p>
 
-                <Link to={`/product-detail/${producto.id}`}>
+                <Link to={`/product-detail/${producto._id}`}>
                   Comprar ahora
                 </Link>
               </div>

@@ -1,24 +1,18 @@
-import axios from "axios";
-const URL_BASE = "https://6ab2fc8c5b9b60f39d353034.mockapi.io";
 
+import api from "./api.js";
 
+export async function getProducts() {
+    const response = await api.get("/products");
 
-
-
-
-export async function getproducts() {
-    const response = await axios.get(`${URL_BASE}/products`);
-    
-    const productos = response.data;
+    const productos = response.data.products;
 
     return productos;
-
 }
 
 export async function getProductById(id) {
-    const response = await axios.get(`${URL_BASE}/products/${id}`);
+    const response = await api.get(`/products/${id}`);
 
-    const producto = response.data;
-    
+    const producto = response.data.product;
+
     return producto;
 }

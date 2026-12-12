@@ -1,9 +1,5 @@
-/* .destacados-section h2 {
-    font-family: var(--font-title);
-    text-align: center;
-    padding: var(--spacing-lg);
-    font-size: var(--font-size-2xl);
-} */
+
+/* Contenedor de productos */
 
 .products-container {
     display: flex;
@@ -13,4 +9,73 @@
     padding: 15px;
 }
 
+/* Paginación */
 
+.products-pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+    padding: 1rem 0;
+}
+
+.pagination-info {
+    margin: 0;
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.pagination-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.pagination-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.pagination-button:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.pagination-button.active {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: white;
+}
+
+.pagination-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media screen and (min-width: 600px) {
+    .products-pagination {
+        margin-top: 2.5rem;
+    }
+
+    .pagination-button {
+        min-width: 40px;
+        height: 40px;
+    }
+}

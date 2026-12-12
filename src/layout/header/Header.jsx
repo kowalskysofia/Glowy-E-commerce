@@ -7,60 +7,48 @@ import {
     faUser,
     faBars,
     faXmark,
+    faRightFromBracket,
 } from "@fortawesome/free-solid-svg-icons";
 
 import "./Header.css";
 import useOrder from "../../context/useOrder";
+import useUser from "../../context/useUser";
 
 const NAV_LINKS = [
-    {
-        text: "Inicio",
-        path: "/",
-    },
-    {
-        text: "Productos",
-        path: "/products",
-    },
-    
-    {
-        text: "Sobre Nosotros",
-        path: "/about",
-    },
-    {
-        text: "Contacto",
-        path: "/contact",
-    },
+    { text: "Inicio", path: "/" },
+    { text: "Productos", path: "/products" },
+    { text: "Sobre Nosotros", path: "/about" },
+    { text: "Contacto", path: "/contact" },
 ];
 
 const ADMIN_LINKS = [
-    {
-        text: "Agregar Producto",
-        path: "/admin/products",
-    },
-    {
-        text: "Ver usuarios",
-        path: "/admin/users",
-    },
+    { text: "Agregar Producto", path: "/admin/products" },
+    { text: "Ver usuarios", path: "/admin/users" },
 ];
 
 function Header() {
+    const { user, logout, isAdmin } = useUser();
     const { totalItems } = useOrder();
     const location = useLocation();
 
     const [menuAbierto, setMenuAbierto] = useState(false);
+    const [cuentaAbierta, setCuentaAbierta] = useState(false);
 
-    const isUserAdmin = true;
-
-   
     const esPaginaAdmin = location.pathname.startsWith("/admin");
 
-    
     useEffect(() => {
         setMenuAbierto(false);
+        setCuentaAbierta(false);
     }, [location.pathname, location.search, location.hash]);
 
-    function cerrarMenu() {
+    function cerrarMenus() {
         setMenuAbierto(false);
+        setCuentaAbierta(false);
+    }
+
+    function handleLogout() {
+        logout();
+        cerrarMenus();
     }
 
     return (
@@ -89,21 +77,69 @@ function Header() {
                     <NavLink
                         className="logo-container"
                         to="/"
-                        onClick={cerrarMenu}
+                        onClick={cerrarMenus}
                     >
                         <h1>GLOWY</h1>
                         <p>everyday skincare</p>
                     </NavLink>
 
                     <div className="header-actions">
-                        <NavLink
-                            to="/register"
-                            className="header-icon account-link"
-                            aria-label="Mi cuenta"
-                            title="Mi cuenta"
-                        >
-                            <FontAwesomeIcon icon={faUser} />
-                        </NavLink>
+                        <div className="account-container">
+                            <button
+                                type="button"
+                                className="header-icon account-button"
+                                onClick={() => setCuentaAbierta(!cuentaAbierta)}
+                                aria-label="Menú de usuario"
+                                aria-expanded={cuentaAbierta}
+                                title="Mi cuenta"
+                            >
+                                <FontAwesomeIcon icon={faUser} />
+                            </button>
+
+                            {cuentaAbierta && (
+                                <div className="account-menu">
+                                    {user ? (
+                                        <>
+                                            <div className="account-menu-user">
+                                                <strong>
+                                                    {user.name || user.email || "Mi cuenta"}
+                                                </strong>
+                                                {user.email && user.name && (
+                                                    <span>{user.email}</span>
+                                                )}
+                                            </div>
+
+                                            <button
+                                                type="button"
+                                                className="account-menu-link"
+                                                onClick={handleLogout}
+                                            >
+                                                <FontAwesomeIcon icon={faRightFromBracket} />
+                                                Cerrar sesión
+                                            </button>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <NavLink
+                                                to="/login"
+                                                className="account-menu-link"
+                                                onClick={cerrarMenus}
+                                            >
+                                                Iniciar sesión
+                                            </NavLink>
+
+                                            <NavLink
+                                                to="/register"
+                                                className="account-menu-link"
+                                                onClick={cerrarMenus}
+                                            >
+                                                Registrarse
+                                            </NavLink>
+                                        </>
+                                    )}
+                                </div>
+                            )}
+                        </div>
 
                         {!esPaginaAdmin && (
                             <NavLink
@@ -128,20 +164,21 @@ function Header() {
                             key={link.path}
                             to={link.path}
                             className="nav-link"
-                            onClick={cerrarMenu}
+                            onClick={cerrarMenus}
                         >
                             {link.text}
                         </NavLink>
                     ))}
                 </div>
 
-                {isUserAdmin && (
+                {isAdmin && (
                     <div className="admin-shortcuts">
                         {ADMIN_LINKS.map((link) => (
                             <NavLink
                                 key={link.path}
                                 to={link.path}
                                 className="admin-link"
+                                onClick={cerrarMenus}
                             >
                                 {link.text}
                             </NavLink>

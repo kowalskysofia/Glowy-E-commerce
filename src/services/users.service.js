@@ -1,10 +1,23 @@
+import Swal from "sweetalert2";
+import api from "./api.js";
 
-import axios from "axios";
 
-const URL_BASE = "https://6ab2fc8c5b9b60f39d353034.mockapi.io";
+export async function loginUser(data) {
+    try {
+        const response = await api.post(`/users/login`, data);
+        console.log("Respuesta del servidor:", response.data);
+        return response;
+    } catch (error) {
+        Swal.fire({
+            icon: "error",
+            title: "Error al iniciar sesión",
+            text: `Verifique nuevamente, ocurrió un error al iniciar sesión: ${error}`,
+        })
+    }
+}
 
 export async function getUsers() {
-    const response = await axios.get(`${URL_BASE}/users`);
+    const response = await api.get(`/users`);
 
     const usuarios = response.data;
 
@@ -12,19 +25,19 @@ export async function getUsers() {
 }
 
 export async function createUser(usuario) {
-    const response = await axios.post(`${URL_BASE}/users`, usuario);
+    const response = await api.post(`/users`, usuario);
 
     return response.data;
 }
 
 export async function updateUser(id, usuario) {
-    const response = await axios.put(`${URL_BASE}/users/${id}`, usuario);
+    const response = await api.put(`/users/${id}`, usuario);
 
     return response.data;
 }
 
 export async function deleteUser(id) {
-    const response = await axios.delete(`${URL_BASE}/users/${id}`);
+    const response = await api.delete(`/users/${id}`);
 
     return response.data;
 }

@@ -1,17 +1,16 @@
 
 import { useForm } from "react-hook-form";
 import "./AdminProducts.css";
-import axios from "axios";
 import Swal from "sweetalert2";
 import { useEffect, useRef, useState } from "react";
 import ProductRow from "../../../components/product-row/ProductRow";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-
-const URL_BASE = "https://6ab2fc8c5b9b60f39d353034.mockapi.io";
+import api from "../../../services/api";
 
 export default function AdminProducts() {
     const nameInpuRef = useRef(null);
+    const imageInputRef = useRef(null);
 
     const [products, setProducts] = useState([]);
     const [editingProductId, setEditingProductId] = useState(null);
@@ -37,8 +36,8 @@ export default function AdminProducts() {
             setLoading(true);
             setLoadError(false);
 
-            const response = await axios.get(`${URL_BASE}/products`);
-            setProducts(response.data);
+            const response = await api.get("/products");
+            setProducts(response.data.products);
         } catch (error) {
             console.error("Error al obtener productos:", error);
             setLoadError(true);
@@ -48,13 +47,27 @@ export default function AdminProducts() {
     }
 
     async function envioFormulario(data) {
+        const formData = new FormData();
+
+        formData.append("name", data.name);
+        formData.append("brand", data.brand);
+        formData.append("category", data.category);
+        formData.append("price", data.price);
+        formData.append("stock", data.stock);
+        formData.append("description", data.description);
+
+        // Solamente enviamos una imagen si se seleccionó una nueva.
+        if (data.image?.[0]) {
+            formData.append("image", data.image[0]);
+        }
+
         try {
             const product = data;
 
             if (editingProductId) {
-                await axios.put(
-                    `${URL_BASE}/products/${editingProductId}`,
-                    product
+                await api.put(
+                    `/products/${editingProductId}`,
+                    formData
                 );
 
                 await Swal.fire({
@@ -63,12 +76,7 @@ export default function AdminProducts() {
                     text: `El producto ${product.name} ha sido actualizado exitosamente.`
                 });
             } else {
-                product.createdAt = new Date().toISOString();
-
-                await axios.post(
-                    `${URL_BASE}/products`,
-                    product
-                );
+                await api.post("/products", formData);
 
                 await Swal.fire({
                     icon: "success",
@@ -79,6 +87,10 @@ export default function AdminProducts() {
 
             setEditingProductId(null);
             reset();
+
+            if (imageInputRef.current) {
+                imageInputRef.current.value = "";
+            }
 
             nameInpuRef.current?.focus();
 
@@ -96,10 +108,9 @@ export default function AdminProducts() {
         }
     }
 
-
     async function handleDelete(id) {
         const productoAEliminar = products.find(
-            (producto) => producto.id === id
+            (producto) => producto._id === id
         );
 
         try {
@@ -116,7 +127,7 @@ export default function AdminProducts() {
                 return;
             }
 
-            await axios.delete(`${URL_BASE}/products/${id}`);
+            await api.delete(`/products/${id}`);
 
             await Swal.fire({
                 icon: "success",
@@ -136,30 +147,32 @@ export default function AdminProducts() {
         }
     }
 
-
     function handleEdit(id) {
         const productoEditar = products.find(
-            (producto) => producto.id === id
+            (producto) => producto._id === id
         );
 
         if (productoEditar) {
-            setValue("image", productoEditar.image);
-            setValue("name", productoEditar.name);
-            setValue("brand", productoEditar.brand);
-            setValue("category", productoEditar.category);
-            setValue("price", productoEditar.price, {
-                shouldValidate: true
-            });
-            setValue("stock", productoEditar.stock, {
-                shouldValidate: true
-            });
-            setValue("description", productoEditar.description);
+            setEditingProductId(productoEditar._id);
 
-            setEditingProductId(productoEditar.id);
+            // Conservamos los datos que ya tiene el producto.
+            reset({
+                name: productoEditar.name ?? "",
+                brand: productoEditar.brand ?? "",
+                category: productoEditar.category ?? "",
+                price: productoEditar.price ?? "",
+                stock: productoEditar.stock ?? 0,
+                description: productoEditar.description ?? ""
+            });
+
+            // El campo de archivo queda vacío, pero la imagen guardada
+            // se conserva en el backend si no seleccionamos otra.
+            if (imageInputRef.current) {
+                imageInputRef.current.value = "";
+            }
         }
     }
 
-   
     async function cancelarEdicion() {
         const result = await Swal.fire({
             icon: "warning",
@@ -176,7 +189,17 @@ export default function AdminProducts() {
 
         setEditingProductId(null);
         reset();
+
+        if (imageInputRef.current) {
+            imageInputRef.current.value = "";
+        }
     }
+
+    const imageRegistration = register("image", {
+        required: editingProductId
+            ? false
+            : "La imagen del producto es obligatoria"
+    });
 
     return (
         <main className="add-product-page">
@@ -195,7 +218,6 @@ export default function AdminProducts() {
             </section>
 
             <div className="admin-products-layout">
-
 
                 {/* FORMULARIO */}
                 <section className="add-product-container">
@@ -266,14 +288,12 @@ export default function AdminProducts() {
                                     required: "Debés seleccionar una categoría"
                                 })}
                             >
-
                                 <option value="">Seleccionar categoría</option>
                                 <option value="Hidratación">Hidratación</option>
                                 <option value="Sérum">Sérum</option>
                                 <option value="Limpieza">Limpieza</option>
                                 <option value="Protección solar">Protección Solar</option>
                                 <option value="Mascarillas">Mascarillas</option>
-
                             </select>
 
                             {errors.category && (
@@ -366,16 +386,14 @@ export default function AdminProducts() {
                             </label>
 
                             <input
-                                type="url"
-                                {...register("image", {
-                                    required: "La imagen del producto es obligatoria",
-                                    pattern: {
-                                        value: /^https?:\/\/.+/i,
-                                        message: "Ingresá una URL válida que comience con http:// o https://"
-                                    }
-                                })}
+                                type="file"
+                                accept="image/*"
+                                {...imageRegistration}
+                                ref={(element) => {
+                                    imageRegistration.ref(element);
+                                    imageInputRef.current = element;
+                                }}
                                 id="image"
-                                placeholder="https://ejemplo.com/imagen.jpg"
                             />
 
                             {errors.image && (
@@ -411,8 +429,7 @@ export default function AdminProducts() {
                     </form>
                 </section>
 
-               
-               
+                {/* TABLA DE PRODUCTOS */}
                 <section className="products-list">
                     <h2>Productos</h2>
 
@@ -456,7 +473,7 @@ export default function AdminProducts() {
                                 <tbody>
                                     {products.map((producto) => (
                                         <ProductRow
-                                            key={producto.id}
+                                            key={producto._id}
                                             prod={producto}
                                             handleEdit={handleEdit}
                                             handleDelete={handleDelete}

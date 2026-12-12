@@ -5,8 +5,11 @@ import { Link } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 import "./Login.css";
+import useUser from "../../context/useUser";
 
 function Login() {
+    const { login } = useUser();
+
     const [mostrarPassword, setMostrarPassword] = useState(false);
 
     const {
@@ -15,18 +18,11 @@ function Login() {
         formState: { errors, isSubmitting }
     } = useForm();
 
-    const onSubmit = (data) => {
-        console.log("Datos del inicio de sesión:", {
-            email: data.email,
-            password: data.password
-        });
-    };
-
     return (
         <section className="login">
             <form
                 className="login-form"
-                onSubmit={handleSubmit(onSubmit)}
+                onSubmit={handleSubmit(login)}
                 noValidate
             >
                 <div className="info-text">
@@ -47,11 +43,13 @@ function Login() {
                         }
                     })}
                 />
+
                 {errors.email && (
                     <p className="error">{errors.email.message}</p>
                 )}
 
                 <label htmlFor="password">Contraseña</label>
+
                 <div className="password-input-container">
                     <input
                         type={mostrarPassword ? "text" : "password"}

@@ -269,11 +269,13 @@ function AdminUsers() {
                 );
                 setMensaje("El usuario se actualizó correctamente.");
             } else {
-                const usuarioCreado = await createUser(datosUsuario);
+                const respuesta = await createUser(datosUsuario);
+
                 setUsuarios((usuariosActuales) => [
                     ...usuariosActuales,
-                    usuarioCreado
+                    respuesta.user
                 ]);
+
                 setMensaje("El usuario se creó correctamente.");
             }
             setMostrarFormulario(false);

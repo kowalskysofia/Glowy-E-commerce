@@ -2,7 +2,10 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSearch, faArrowDownWideShort } from "@fortawesome/free-solid-svg-icons";
+import {
+    faSearch,
+    faArrowDownWideShort
+} from "@fortawesome/free-solid-svg-icons";
 
 import ProductContainer from "../../components/product-container/ProductContainer";
 import "./Products.css";
@@ -14,6 +17,7 @@ const CATEGORIAS = [
     { label: "Limpieza", value: "limpieza" },
     { label: "Protección solar", value: "proteccion-solar" },
     { label: "Mascarillas", value: "mascarillas" },
+    { label: "♡ Favoritos", value: "favoritos" }
 ];
 
 function Products() {
@@ -45,7 +49,6 @@ function Products() {
 
                 <div className="products-search">
                     <FontAwesomeIcon icon={faSearch} />
-
                     <input
                         id="buscar-productos"
                         type="search"
@@ -71,8 +74,12 @@ function Products() {
                                         ? "category-button active"
                                         : "category-button"
                                 }
-                                onClick={() => seleccionarCategoria(categoria.value)}
-                                aria-pressed={categoriaSeleccionada === categoria.value}
+                                onClick={() =>
+                                    seleccionarCategoria(categoria.value)
+                                }
+                                aria-pressed={
+                                    categoriaSeleccionada === categoria.value
+                                }
                             >
                                 {categoria.label}
                             </button>
@@ -114,14 +121,19 @@ function Products() {
                                         ? "sidebar-category active"
                                         : "sidebar-category"
                                 }
-                                onClick={() => seleccionarCategoria(categoria.value)}
-                                aria-pressed={categoriaSeleccionada === categoria.value}
+                                onClick={() =>
+                                    seleccionarCategoria(categoria.value)
+                                }
+                                aria-pressed={
+                                    categoriaSeleccionada === categoria.value
+                                }
                             >
                                 {categoria.label}
                             </button>
                         ))}
                     </div>
                 </aside>
+
                 <main className="products-results">
                     <ProductContainer
                         category={categoriaSeleccionada}
